@@ -633,9 +633,14 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   difficultyFilters.forEach((button) => {
+    button.setAttribute("aria-pressed", button.classList.contains("active") ? "true" : "false");
     button.addEventListener("click", () => {
-      difficultyFilters.forEach((btn) => btn.classList.remove("active"));
+      difficultyFilters.forEach((btn) => {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+      });
       button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
       currentDifficulty = button.dataset.difficulty;
       displayFilteredActivities();
     });
