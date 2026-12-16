@@ -7,6 +7,17 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <svg class="branch-background" aria-hidden="true" focusable="false" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <path d="M80 0 V800 M80 220 C80 300 260 280 260 380 V800 M80 560 C80 480 430 500 430 400 V0" />
+      <path d="M760 0 V800 M760 180 C760 260 590 250 590 350 V800 M760 600 C760 500 1040 520 1040 420 V0" />
+      <path d="M1120 0 V800 M1120 260 C1120 360 930 340 930 440 V800" />
+      <g>
+        <circle cx="80" cy="220" r="7" /><circle cx="260" cy="380" r="7" />
+        <circle cx="430" cy="400" r="7" /><circle cx="760" cy="180" r="7" />
+        <circle cx="590" cy="350" r="7" /><circle cx="1040" cy="420" r="7" />
+        <circle cx="1120" cy="260" r="7" /><circle cx="930" cy="440" r="7" />
+      </g>
+    </svg>
     <header>
       <div id="user-controls">
         <div class="view-toggle" role="group" aria-label="Activity view">
@@ -29,6 +40,10 @@
       </div>
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
+      <div class="school-mascots" aria-label="School mascots from the GitHub Octodex">
+        <img src="https://octodex.github.com/images/yaktocat.png" alt="Yaktocat" width="88" height="88" />
+        <img src="https://octodex.github.com/images/labtocat.png" alt="Labtocat" width="88" height="88" />
+      </div>
     </header>
 
     <main>
