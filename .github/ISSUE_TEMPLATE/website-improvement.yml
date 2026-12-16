@@ -1,0 +1,39 @@
+name: Suggest a website improvement
+description: Request a change to how the activities website looks or works.
+title: "Improvement: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us about one improvement at a time. Please do not include student names, email addresses, passwords, or other private information.
+  - type: textarea
+    id: need
+    attributes:
+      label: What is difficult today?
+      description: Explain the problem, where it happens, and whether it affects students, teachers, or both.
+      placeholder: "Students have trouble finding activities that meet on a particular day."
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What would you like to change?
+      description: Describe your idea and where it should appear. Include any exact words or examples that would help.
+      placeholder: "Let students choose a day to see matching activities."
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: How will you know it works?
+      description: Describe what someone should be able to see or do, including an example and any cases that should behave differently.
+      placeholder: "Choosing Tuesday shows Tuesday activities; clearing the choice shows all activities again."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Helpful ideas and limits
+      description: Share any suggested approach, related requests, deadline, and things that must stay the same. Write "none" if there is nothing else.
+    validations:
+      required: true

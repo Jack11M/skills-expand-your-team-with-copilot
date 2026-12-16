@@ -1,0 +1,49 @@
+name: Change an activity
+description: Request a new activity or a change to an existing one.
+title: "Activity: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us about one activity at a time. Please do not include student names, email addresses, passwords, or other private information.
+  - type: dropdown
+    id: change
+    attributes:
+      label: What do you need?
+      options:
+        - Add an activity
+        - Update an activity
+        - Remove an activity
+    validations:
+      required: true
+  - type: input
+    id: activity
+    attributes:
+      label: Activity name
+      description: For a rename, give the current name here and the new name below.
+      placeholder: Chess Club
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should change and why?
+      description: For a new activity, include its description, meeting days and times, and maximum number of students. For an update, give the current and new details. For removal, explain why.
+      placeholder: "Change the meeting time from Monday at 3:15 PM to Tuesday at 4:00 PM."
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: How will you know the change is right?
+      description: Describe what students and teachers should see or be able to do after the change.
+      placeholder: "The activity shows the new time and appears when students filter for Tuesday."
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Anything to preserve or consider?
+      description: Explain what should happen to existing sign-ups, any deadline, and anything that must stay unchanged. Write "none" if there is nothing else.
+    validations:
+      required: true
