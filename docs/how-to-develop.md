@@ -3,6 +3,9 @@
 ## Initial Setup
 
 This project is best developed using GitHub Codespaces, which provides a consistent development environment with all the necessary tools pre-configured.
+The application also requires MongoDB running at `localhost:27017`. The
+development container installs and starts MongoDB; for other environments,
+start a local MongoDB server before running the application.
 
 ### Setting up your development environment
 
@@ -20,6 +23,8 @@ The project requires the following Python packages:
 
 - FastAPI - Modern web framework for building APIs
 - Uvicorn - ASGI server implementation for running the FastAPI application
+- PyMongo - MongoDB database driver
+- Argon2 - Password hashing for sample teacher accounts
 
 These dependencies will be installed when you run `pip install -r src/requirements.txt`
 
@@ -59,10 +64,16 @@ These dependencies will be installed when you run `pip install -r src/requiremen
 
 ### API Endpoints
 
-| Method | Endpoint                                                          | Description                                                         |
-| ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
-| GET    | `/activities`                                                     | Get all activities with their details and current participant count |
-| POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
+| Method | Endpoint | Description |
+| ------ | -------- | ----------- |
+| GET | `/activities` | Get activities; optionally filter by `day`, `start_time`, and `end_time` |
+| GET | `/activities/days` | Get days with scheduled activities |
+| POST | `/activities/{activity_name}/signup` | Register a student using `email` and `teacher_username` query parameters |
+| POST | `/activities/{activity_name}/unregister` | Unregister a student using `email` and `teacher_username` query parameters |
+| POST | `/auth/login` | Log in using `username` and `password` query parameters |
+| GET | `/auth/check-session` | Look up a teacher using the `username` query parameter |
 
 > [!IMPORTANT]
-> All data is stored in memory, which means data will be reset when the server restarts.
+> Data is stored in the local MongoDB database and persists across server
+> restarts. See the [readme](../src/README.md#current-limitations) for current
+> login and registration limitations.
