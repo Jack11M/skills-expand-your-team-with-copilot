@@ -28,6 +28,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // DOM elements
   const activitiesList = document.getElementById("activities-list");
   const activitiesCalendar = document.getElementById("activities-calendar");
+  const groupControl = document.getElementById("group-control");
+  const groupBy = document.getElementById("group-by");
   const cardViewButton = document.getElementById("card-view-button");
   const calendarViewButton = document.getElementById("calendar-view-button");
   const messageDiv = document.getElementById("message");
@@ -76,6 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function setView(view) {
     currentView = view;
     activitiesList.classList.toggle("hidden", view !== "cards");
+    groupControl.classList.toggle("hidden", view !== "cards");
     activitiesCalendar.classList.toggle("hidden", view !== "calendar");
     cardViewButton.setAttribute("aria-pressed", String(view === "cards"));
     calendarViewButton.setAttribute("aria-pressed", String(view === "calendar"));
@@ -523,9 +526,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Display filtered activities
-    Object.entries(filteredActivities).forEach(([name, details]) => {
-      renderActivityCard(name, details);
-    });
+    const entries = Object.entries(filteredActivities);
+    if (groupBy.value === "category") {
+      Object.entries(activityTypes).forEach(([type, info]) => {
+        const group = entries.filter(([name, details]) =>
+          getActivityType(name, details.description) === type
+        );
+        if (group.length) {
+          const heading = document.createElement("h3");
+          heading.className = "activity-group-heading";
+          heading.textContent = info.label;
+          activitiesList.appendChild(heading);
+          group.forEach(([name, details]) => renderActivityCard(name, details));
+        }
+      });
+    } else {
+      entries.forEach(([name, details]) => renderActivityCard(name, details));
+    }
     renderCalendar(filteredActivities);
   }
 
@@ -823,6 +840,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Event listeners for search and filter
+  groupBy.addEventListener("change", displayFilteredActivities);
+
   searchInput.addEventListener("input", (event) => {
     searchQuery = event.target.value;
     displayFilteredActivities();
