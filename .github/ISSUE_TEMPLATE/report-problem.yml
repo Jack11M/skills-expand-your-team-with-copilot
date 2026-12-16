@@ -1,0 +1,39 @@
+name: Report a website problem
+description: Tell us when something on the activities website is not working.
+title: "Problem: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please describe one problem per request. Do not include student names, email addresses, passwords, or other private information in your answers or screenshots.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong?
+      description: Tell us where on the website you saw the problem and who it affects.
+      placeholder: "Students cannot sign up for Chess Club."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see the problem?
+      description: List the steps you took, including the activity and any message shown. Use made-up details instead of real student information.
+      placeholder: "1. Open Chess Club. 2. Choose Register. 3. Submit the form. 4. An error appears."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen instead?
+      description: Describe the result you expect and how you would check that it works.
+      placeholder: "A student can register and sees a confirmation."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Helpful clues and limits
+      description: Include the device and browser, when this happens, any related requests, and anything that must not change. You may suggest a fix or add a privacy-safe screenshot. Write "none" if there is nothing else.
+    validations:
+      required: true
