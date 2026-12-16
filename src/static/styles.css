@@ -187,7 +187,35 @@ section h3 {
   margin-top: auto;
   padding-top: 10px;
   display: flex;
+  flex-direction: column;
   justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.share-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border-radius: 15px;
+  background-color: var(--primary);
+  color: var(--primary-text);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.share-button:hover,
+.share-button:focus-visible {
+  background-color: var(--primary-light);
 }
 
 /* Activity Tag */
