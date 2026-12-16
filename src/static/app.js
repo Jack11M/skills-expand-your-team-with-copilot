@@ -589,6 +589,47 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    const shareUrl = `${window.location.origin}${window.location.pathname}`;
+    const shareText = `Check out ${name}: ${details.description} (${formattedSchedule})`;
+    const shareActions = document.createElement("div");
+    shareActions.className = "share-actions";
+    shareActions.setAttribute("aria-label", `Share ${name}`);
+
+    const shareLinks = [
+      {
+        label: "Facebook",
+        url: `https://www.facebook.com/sharer/sharer.php?${new URLSearchParams({
+          u: shareUrl,
+          quote: shareText,
+        })}`,
+      },
+      {
+        label: "X",
+        url: `https://twitter.com/intent/tweet?${new URLSearchParams({
+          text: shareText,
+          url: shareUrl,
+        })}`,
+      },
+      {
+        label: "WhatsApp",
+        url: `https://wa.me/?${new URLSearchParams({
+          text: `${shareText} ${shareUrl}`,
+        })}`,
+      },
+    ];
+
+    shareLinks.forEach(({ label, url }) => {
+      const link = document.createElement("a");
+      link.className = "share-button";
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = label;
+      link.setAttribute("aria-label", `Share ${name} on ${label}`);
+      shareActions.appendChild(link);
+    });
+
+    activityCard.querySelector(".activity-card-actions").appendChild(shareActions);
     activitiesList.appendChild(activityCard);
   }
 
