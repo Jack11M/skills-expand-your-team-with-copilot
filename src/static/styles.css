@@ -145,6 +145,105 @@ section h3 {
 
 .activities-content {
   flex: 1;
+  min-width: 0;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 2px;
+}
+
+.view-toggle button {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.view-toggle button[aria-pressed="true"] {
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
+
+.view-toggle button:focus-visible {
+  outline: 2px solid var(--primary-text);
+  outline-offset: 3px;
+}
+
+.calendar-scroll {
+  overflow-x: auto;
+}
+
+.calendar-help {
+  margin-bottom: 10px;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.calendar-grid {
+  min-width: 800px;
+}
+
+.calendar-header,
+.calendar-body {
+  display: grid;
+  grid-template-columns: 65px repeat(7, minmax(0, 1fr));
+}
+
+.calendar-header {
+  text-align: center;
+  font-weight: bold;
+}
+
+.calendar-header > div {
+  padding: 8px 2px;
+}
+
+.calendar-times,
+.calendar-day {
+  position: relative;
+}
+
+.calendar-hour {
+  position: absolute;
+  right: 6px;
+  transform: translateY(-50%);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.calendar-day {
+  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 71px, var(--border) 71px, var(--border) 72px);
+}
+
+.calendar-day:last-child {
+  border-right: 1px solid var(--border);
+}
+
+.calendar-entry {
+  position: absolute;
+  overflow: hidden;
+  padding: 3px;
+  border: 1px solid var(--surface);
+  border-radius: 4px;
+  text-align: left;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.calendar-entry:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+.calendar-unscheduled {
+  margin-top: 15px;
+}
+
+.calendar-unscheduled button {
+  margin: 5px 5px 0 0;
 }
 
 /* Desktop layout */
